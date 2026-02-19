@@ -8,6 +8,11 @@ spring:
     show-sql: true
     open-in-view: false
 
+app:
+  localization:
+    default-locale: uk
+    supported-locales: [uk, en]
+
   # datasource:
   #   url: jdbc:postgresql://localhost:5432/app
   #   username: app

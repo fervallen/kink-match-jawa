@@ -1,8 +1,5 @@
-package kinkmatch.api.config;
+package kinkmatch.api.security;
 
-import kinkmatch.api.security.JwtAuthFilter;
-import kinkmatch.api.security.RestAccessDeniedHandler;
-import kinkmatch.api.security.RestAuthenticationEntryPoint;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -71,9 +68,11 @@ public class SecurityConfig {
                         .authenticationEntryPoint(restAuthenticationEntryPoint)
                         .accessDeniedHandler(restAccessDeniedHandler)
                 )
-                .authorizeHttpRequests(auth -> auth
+                .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/api/kinks/public/**").permitAll()
+                        .requestMatchers("/api/taxonomy-systems/public/**").permitAll()
+                        .requestMatchers("/api/taxonomy-nodes/public/**").permitAll()
                         .requestMatchers("/auth/**").permitAll()
-                        .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
